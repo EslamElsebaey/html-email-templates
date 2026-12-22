@@ -1,0 +1,209 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" style="background-color: #f8f8ff">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verification Code</title>
+
+    <style type="text/css">
+      img {
+        max-width: 600px;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+        border: 0;
+      }
+
+      table {
+        border-collapse: collapse !important;
+      }
+
+      #outlook a {
+        padding: 0;
+      }
+
+      .ReadMsgBody,
+      .ExternalClass {
+        width: 100%;
+      }
+
+      .ExternalClass * {
+        line-height: 115%;
+      }
+
+      * {
+        font-family: "Outfit", Arial, sans-serif;
+      }
+
+      body {
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: none;
+        width: 100% !important;
+        margin: 0 !important;
+        height: 100%;
+        background-color: #f8f8ff;
+      }
+
+      td {
+        font-family: "Outfit", Arial, sans-serif;
+        color: #777777;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .header {
+        padding: 48px 0 0;
+        text-align: left;
+      }
+
+      .content-padding {
+        padding: 40px 36px;
+      }
+
+      .title {
+        color: #101828;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.25;
+        padding: 0 0 12px;
+      }
+
+      .description {
+        color: #475467;
+        font-size: 16px;
+        line-height: 1.7;
+        padding: 0 0 24px;
+      }
+
+      .otp-code {
+        background-color: #f8f9fc;
+        border: 1px solid #e4e7ec;
+        border-radius: 12px;
+        color: #d53e28;
+        font-family: Arial, sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 10px;
+        line-height: 1;
+        padding: 22px 18px 22px 28px;
+      }
+
+      .expiry {
+        color: #667085;
+        font-size: 14px;
+        padding: 24px 0 0;
+      }
+
+      @media only screen and (max-width: 480px) {
+        .container {
+          width: 100% !important;
+        }
+
+        .header {
+          padding: 28px 0 24px !important;
+        }
+
+        .content-padding {
+          padding: 30px 20px !important;
+        }
+
+        .title {
+          font-size: 25px !important;
+        }
+
+        .description {
+          font-size: 15px !important;
+        }
+
+        .otp-code {
+          font-size: 29px !important;
+          letter-spacing: 7px !important;
+          padding: 20px 12px 20px 19px !important;
+        }
+      }
+    </style>
+
+    <style type="text/css" media="screen">
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+    </style>
+  </head>
+
+  <body bgcolor="#f8f8ff">
+    <table align="center" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#f8f8ff" style="background-color: #f8f8ff">
+      <tr>
+        <td align="center" valign="top" width="100%">
+          <center>
+            <table class="container" align="center" cellpadding="0" cellspacing="0" border="0" width="600" style="width: 100%; max-width: 600px">
+              <!-- Header / Logo -->
+              <tr>
+                <td class="header" align="left" valign="middle">
+                  <div style="display: table; margin: 0 auto">
+                    <img width="70" th:src="${logo}" src="images/logo.png" alt="YouDo" style="display: block; width: 70px; height: auto" />
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Main content -->
+              <tr>
+                <td align="center" valign="top">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td class="content-padding" align="center">
+                        <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                          <tr>
+                            <td class="title" align="center">Your Verification Code</td>
+                          </tr>
+                          <tr>
+                            <td class="description" align="center">
+                              Hello <strong th:text="${fullName}">there</strong>,<br />
+                              Use the verification code below to confirm your email address and keep your YouDo account secure.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td align="center">
+                              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                <tr>
+                                  <td class="otp-code" align="center" th:text="${otp}">123456</td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="expiry" align="center">
+                              This code is valid for
+                              <strong th:text="${expiryMinutes}">5</strong> minutes.
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="background-color: #f8f8ff; height: 100px" valign="top" width="100%">
+                  <center>
+                    <table cellpadding="0" cellspacing="0" class="w320" width="600" style="width: 100%">
+                      <tr>
+                        <td style="padding: 25px 0 25px">
+                          <div style="display: table; margin: 0 auto">
+                            <strong>YouDo<br /> </strong>
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </center>
+                </td>
+              </tr>
+            </table>
+          </center>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
